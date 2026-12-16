@@ -1,0 +1,101 @@
+content:
+  - name: activities
+    type: collection
+    path: src/content/activities
+    filename: "{slug}.md"
+    subfolders: false
+    fields:
+      - name: slug
+        type: string
+      - name: title
+        type: string
+      - name: description
+        type: text
+      - name: date
+        type: date
+      - name: type
+        type: string
+      - name: location
+        type: string
+      - name: organizer
+        type: string
+      - name: summary
+        type: text
+      - name: draft
+        type: boolean
+      - name: body
+        type: rich-text
+  - name: articles
+    type: collection
+    path: src/content/articles
+    filename: "{slug}.md"
+    subfolders: false
+    fields:
+      - name: slug
+        type: string
+      - name: title
+        type: string
+      - name: description
+        type: text
+      - name: pubDate
+        type: date
+      - name: category
+        type: reference
+        options:
+          collection: categories
+      - name: tags
+        type: string
+        list: true
+      - name: featured
+        type: boolean
+      - name: draft
+        type: boolean
+      - name: author
+        type: string
+      - name: body
+        type: rich-text
+  - name: categories
+    type: collection
+    path: src/content/categories
+    filename: "{slug}.md"
+    subfolders: false
+    fields:
+      - name: slug
+        type: string
+      - name: title
+        type: string
+      - name: icon
+        type: string
+      - name: order
+        type: number
+      - name: description
+        type: text
+      - name: body
+        type: rich-text
+  - name: notes
+    type: collection
+    path: src/content/notes
+    filename: "{slug}.md"
+    subfolders: false
+    fields:
+      - name: slug
+        type: string
+      - name: title
+        type: string
+      - name: term
+        type: string
+      - name: description
+        type: text
+      - name: pubDate
+        type: date
+      - name: category
+        type: reference
+        options:
+          collection: categories
+      - name: tags
+        type: string
+        list: true
+      - name: draft
+        type: boolean
+      - name: body
+        type: rich-text
