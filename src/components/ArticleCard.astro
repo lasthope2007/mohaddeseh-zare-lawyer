@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import { withBase, settings } from '../lib/urls';
+import { faDate } from '../lib/format';
+import { readingTime } from '../lib/format';
+import { type Article } from '../lib/content';
+
+interface Props {
+  article: Article;
+  categoryTitle?: string;
+}
+
+const { article, categoryTitle } = Astro.props;
+const hasImage = Boolean(article.data.image);
+---
+
+<article class="card">
+  {
+    hasImage && (
+      <img
+        class="card-image"
+        src={withBase(article.data.image!)}
+        alt={article.data.imageAlt ?? article.data.title}
+        loading="lazy"
+        width="1200"
+        height="675"
+      />
+    )
+  }
+  <div class="card-body">
+    {categoryTitle && <span class="chip chip-gold">{categoryTitle}</span>}
+    <h3 class="card-title">
+      <a href={withBase(`/journal/${article.id}/`)}>{article.data.title}</a>
+    </h3>
+    <p class="card-desc">{article.data.description}</p>
+    <div class="card-meta">
+      <span>
+        <Icon name="calendar" size={14} />
+        <time datetime={article.data.pubDate.toISOString().slice(0, 10)}>{faDate(article.data.pubDate)}</time>
+      </span>
+      <span>
+        <Icon name="clock" size={14} />
+        {readingTime(article.body ?? '')}
+      </span>
+    </div>
+  </div>
+</article>

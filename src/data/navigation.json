@@ -1,0 +1,11 @@
+{
+  "items": [
+    { "label": "خانه", "href": "/" },
+    { "label": "درباره من", "href": "/about/" },
+    { "label": "مجله حقوقی", "href": "/journal/" },
+    { "label": "موضوعات حقوقی", "href": "/topics/" },
+    { "label": "فعالیت‌های حرفه‌ای", "href": "/activities/" },
+    { "label": "یادداشت‌های حقوقی", "href": "/notes/" },
+    { "label": "تماس", "href": "/contact/" }
+  ]
+}

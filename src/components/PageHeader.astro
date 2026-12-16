@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { withBase } from '../lib/urls';
+import { settings } from '../lib/urls';
+
+interface Props {
+  kicker?: string;
+  title: string;
+  lead?: string;
+  breadcrumbs?: { label: string; path?: string }[];
+}
+
+const { kicker, title, lead, breadcrumbs } = Astro.props;
+---
+
+<header class="page-header">
+  <div class="container">
+    {
+      breadcrumbs && breadcrumbs.length > 0 && (
+        <Breadcrumbs items={[{ label: 'خانه', path: '/' }, ...breadcrumbs]} />
+      )
+    }
+    {kicker && <p class="kicker">{kicker}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+</header>

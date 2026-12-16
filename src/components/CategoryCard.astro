@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { withBase } from '../lib/urls';
+import { faDigits } from '../lib/format';
+import type { Category } from '../lib/content';
+
+interface Props {
+  category: Category;
+  articleCount?: number;
+  noteCount?: number;
+}
+
+const { category, articleCount = 0, noteCount = 0 } = Astro.props;
+const parts: string[] = [];
+if (articleCount > 0) parts.push(`${faDigits(articleCount)} مقاله`);
+if (noteCount > 0) parts.push(`${faDigits(noteCount)} یادداشت`);
+---
+
+<a class="category-card" href={withBase(`/topics/${category.id}/`)} style="position: relative">
+  <span class="category-icon">
+    <Icon name={category.data.icon} size={26} />
+  </span>
+  <h3>{category.data.title}</h3>
+  <p>{category.data.description}</p>
+  <span class="category-count">
+    {parts.length > 0 ? parts.join(' · ') : 'به‌زودی'}
+  </span>
+</a>

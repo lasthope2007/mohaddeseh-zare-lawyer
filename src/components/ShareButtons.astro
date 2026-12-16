@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  url: string;
+  title: string;
+}
+
+const { url, title } = Astro.props;
+const text = encodeURIComponent(title);
+const link = encodeURIComponent(url);
+---
+
+<div class="share-row">
+  <span class="share-label">اشتراک‌گذاری:</span>
+  <a
+    class="share-btn"
+    href={`https://t.me/share/url?url=${link}&text=${text}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="اشتراک‌گذاری در تلگرام"
+  >
+    <Icon name="telegram" size={18} />
+  </a>
+  <a
+    class="share-btn"
+    href={`https://api.whatsapp.com/send?text=${text}%20${link}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="اشتراک‌گذاری در واتساپ"
+  >
+    <Icon name="whatsapp" size={18} />
+  </a>
+  <a
+    class="share-btn"
+    href={`https://twitter.com/intent/tweet?url=${link}&text=${text}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="اشتراک‌گذاری در ایکس"
+  >
+    <Icon name="xsocial" size={16} />
+  </a>
+  <button class="share-btn" type="button" data-copy={url} aria-label="کپی نشانی صفحه">
+    <Icon name="link" size={18} />
+  </button>
+</div>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import CategoryCard from '../../components/CategoryCard.astro';
+import { getCategories, articleCounts, noteCounts } from '../../lib/content';
+import { webPageJsonld } from '../../lib/seo';
+
+const [categories, aCounts, nCounts] = await Promise.all([
+  getCategories(),
+  articleCounts(),
+  noteCounts(),
+]);
+---
+
+<BaseLayout
+  title="موضوعات حقوقی | محدثه زارع"
+  description="فهرست دسته‌بندی‌های موضوعی وب‌سایت محدثه زارع؛ حقوق مدنی، حقوق خانواده، حقوق کیفری، قراردادها و اصطلاحات حقوقی."
+  path="/topics/"
+  jsonLd={[webPageJsonld('موضوعات حقوقی', 'دسته‌بندی موضوعات آموزشی', '/topics/')]}
+>
+  <PageHeader
+    kicker="دسته‌بندی موضوعی"
+    title="موضوعات حقوقی"
+    lead="محتوای آموزشی این وب‌سایت بر اساس موضوع دسته‌بندی شده است. این دسته‌بندی صرفاً برای سازمان‌دهی مطالب آموزشی است و بیانگر تخصص رسمی نیست."
+    breadcrumbs={[{ label: 'موضوعات حقوقی' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      {
+        categories.length > 0 && (
+          <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr))" data-reveal>
+            {categories.map((category) => (
+              <CategoryCard
+                category={category}
+                articleCount={aCounts[category.id] ?? 0}
+                noteCount={nCounts[category.id] ?? 0}
+              />
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { profile } from '../lib/profile';
+import { webPageJsonld, personJsonld } from '../lib/seo';
+import { settings, withBase } from '../lib/urls';
+
+const bioParagraphs = profile.bio.split('\n\n').map((p: string) => p.replace(/\*\*/g, ''));
+---
+
+<BaseLayout
+  title="درباره من | محدثه زارع — کارآموز وکالت"
+  description="آشنایی با محدثه زارع؛ کارآموز وکالت و دانشجوی مقطع کارشناسی در شیراز، نویسنده محتوای آموزشی حقوقی در این وب‌سایت."
+  path="/about/"
+  jsonLd={[personJsonld(), webPageJsonld('درباره محدثه زارع', 'معرفی محدثه زارع، کارآموز وکالت در شیراز', '/about/')]}
+>
+  <PageHeader
+    kicker="آشنایی بیشتر"
+    title="درباره من"
+    lead="چه کسی این وب‌سایت را نوشته و چرا؟ این صفحه معرفی کوتاهی است از مسیر کنونی من و هدف این پلتفرم آموزشی."
+    breadcrumbs={[{ label: 'درباره من' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="profile-preview">
+        <img
+          src={withBase('/images/portrait/mohaddeseh-zare-portrait-square-600.avif')}
+          alt={profile.portraitAlt}
+          width="600"
+          height="600"
+          loading="lazy"
+          decoding="async"
+        />
+        <div>
+          <p class="kicker">معرفی</p>
+          <h2 style="font-size: clamp(1.5rem, 3vw, 2rem); margin-block: 0.5rem 1rem">
+            {profile.name}؛ {profile.title}
+          </h2>
+          {bioParagraphs.map((paragraph: string) => <p style="color: var(--ink-700); margin-top: 0.9rem">{paragraph}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="card-grid-2" data-reveal>
+        <div class="card">
+          <div class="card-body">
+            <span class="chip chip-gold"><Icon name="cap" size={14} /> تحصیلات</span>
+            <h3 class="card-title" style="font-size: 1.05rem">{profile.education}</h3>
+            <p class="card-desc" style="-webkit-line-clamp: 5">
+              در حال گذراندن ترم‌های پایانی مقطع کارشناسی؛ همراه با مطالعه پیوسته منابع حقوقی و
+              یادگیری عملی در قالب دوره کارآموزی.
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="chip chip-gold"><Icon name="user" size={14} /> وضعیت حرفه‌ای کنونی</span>
+            <h3 class="card-title" style="font-size: 1.05rem">{profile.title}</h3>
+            <p class="card-desc" style="-webkit-line-clamp: 5">
+              کارآموز وکالت، بدون دفتر حقوقی و بدون ارائه خدمات وکالت در قالب این وب‌سایت؛ اینجا
+              فقط محتوای آموزشی منتشر می‌شود.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 2.5rem" data-reveal>
+        <p class="kicker">حوزه‌های مورد مطالعه و علاقه‌مندی</p>
+        <div class="focus-list">
+          {profile.focusAreas.map((area: string) => <span class="chip chip-gold">{area}</span>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="notice" data-reveal>
+        <Icon name="info" size={22} />
+        <div>
+          <b>شفافیت مهم:</b>
+          این وب‌سایت یک پلتفرم شخصی و آموزشی است و نه دفتر حقوقی است و نه ارائه‌دهنده خدمات وکالت.
+          اطلاعات این صفحه صرفاً بر اساس وضعیت تحصیلی و حرفه‌ای کنونی نگارش آن است و هیچ ادعایی
+          درباره سابقه پرونده‌ها، تخصص رسمی یا مدارک حرفه‌ای فراتر از عنوان «کارآموز وکالت»
+          ندارد.
+        </div>
+      </div>
+      <div class="cta-band" style="margin-top: 2.75rem" data-reveal>
+        <div>
+          <p class="kicker">گفت‌وگو</p>
+          <h2>خوشحال می‌شوم در ارتباط باشیم</h2>
+          <p>برای پیشنهاد موضوع، اشتراک دیدگاه یا سؤال درباره محتوای سایت، از راه‌های زیر در دسترسم هستم.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-gold" href={`tel:${settings.phoneIntl}`}>
+            <Icon name="phone" size={17} />
+            تماس تلفنی
+          </a>
+          <a class="btn btn-outline-light" href={settings.instagramUrl} target="_blank" rel="noopener noreferrer">
+            <Icon name="instagram" size={17} />
+            <span dir="ltr">@{settings.instagram}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

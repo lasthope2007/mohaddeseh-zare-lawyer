@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import { withBase } from '../lib/urls';
+
+interface Props {
+  kicker: string;
+  title: string;
+  more?: { label: string; href: string };
+  lead?: string;
+}
+
+const { kicker, title, more, lead } = Astro.props;
+---
+
+<div class="section-title">
+  <div>
+    <p class="kicker">{kicker}</p>
+    <h2>{title}</h2>
+    {lead && <p class="section-lead">{lead}</p>}
+  </div>
+  {
+    more && (
+      <a class="more-link" href={withBase(more.href)}>
+        {more.label}
+        <Icon name="arrowLeft" size={16} />
+      </a>
+    )
+  }
+</div>

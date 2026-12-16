@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import { withBase } from '../lib/urls';
+import { faDateShort } from '../lib/format';
+import { typeLabels, type Activity } from '../lib/content';
+
+interface Props {
+  activity: Activity;
+}
+
+const { activity } = Astro.props;
+const { day, monthYear } = faDateShort(activity.data.date);
+---
+
+<article class="activity-card">
+  <div class="date-badge" aria-hidden="true">
+    <b>{day}</b>
+    <span>{monthYear}</span>
+  </div>
+  <div class="activity-content">
+    <span class="chip" style="align-self: flex-start">{typeLabels[activity.data.type] ?? 'فعالیت'}</span>
+    <h3 class="card-title">
+      <a href={withBase(`/activities/${activity.id}/`)} style="position: static">{activity.data.title}</a>
+    </h3>
+    <p class="card-desc">{activity.data.summary}</p>
+    <div class="activity-meta">
+      {activity.data.location && (
+        <span>
+          <Icon name="pin" size={13} />
+          {activity.data.location}
+        </span>
+      )}
+      {activity.data.organizer && (
+        <span>
+          <Icon name="cap" size={13} />
+          {activity.data.organizer}
+        </span>
+      )}
+    </div>
+  </div>
+  <a class="visually-hidden" href={withBase(`/activities/${activity.id}/`)}>
+    مشاهده جزئیات {activity.data.title}
+  </a>
+</article>

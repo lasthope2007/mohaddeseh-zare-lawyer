@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ActivityCard from '../../components/ActivityCard.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import Pagination from '../../components/Pagination.astro';
+import { sortedActivities } from '../../lib/content';
+import { webPageJsonld } from '../../lib/seo';
+import { faDigits } from '../../lib/format';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const activities = await sortedActivities();
+  return paginate(activities, { pageSize: 8 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const pageNumber = page.currentPage;
+const isFirst = pageNumber === 1;
+const canonicalPath = isFirst ? '/activities/' : `/activities/${pageNumber}/`;
+---
+
+<BaseLayout
+  title={isFirst ? 'فعالیت‌های حرفه‌ای | محدثه زارع' : `فعالیت‌های حرفه‌ای — صفحه ${faDigits(pageNumber)} | محدثه زارع`}
+  description="آرشیو فعالیت‌های حرفه‌ای محدثه زارع؛ کارگاه‌ها، سمینارها، همایش‌ها، دوره‌های آموزشی و فعالیت‌های پژوهشی."
+  path={canonicalPath}
+  jsonLd={[webPageJsonld('فعالیت‌های حرفه‌ای', 'آرشیو فعالیت‌های آموزشی و پژوهشی', canonicalPath)]}
+>
+  {
+    isFirst && (
+      <PageHeader
+        kicker="آرشیو فعالیت‌ها"
+        title="فعالیت‌های حرفه‌ای"
+        lead="کارگاه‌ها، سمینارها، همایش‌ها و فعالیت‌های آموزشی و پژوهشی که در آن‌ها شرکت کرده‌ام یا انجام داده‌ام."
+        breadcrumbs={[{ label: 'فعالیت‌های حرفه‌ای' }]}
+      />
+    )
+  }
+
+  <section class="section">
+    <div class="container">
+      {
+        !isFirst && (
+          <div class="section-title" style="margin-bottom: 2rem">
+            <div>
+              <p class="kicker">آرشیو فعالیت‌ها</p>
+              <h2>ادامه فهرست فعالیت‌ها — صفحه {faDigits(pageNumber)}</h2>
+            </div>
+            <a class="more-link" href="/activities/">بازگشت به آرشیو فعالیت‌ها</a>
+          </div>
+        )
+      }
+
+      {
+        page.data.length > 0 ? (
+          <div style="display: grid; gap: 1rem" data-reveal>
+            {page.data.map((activity) => (
+              <ActivityCard activity={activity} />
+            ))}
+          </div>
+        ) : (
+          <EmptyState
+            icon="cap"
+            title="فعالیت‌ها پس از تأیید، اینجا ثبت می‌شوند"
+            description="هر کارگاه، سمینار یا دوره آموزشی با تاریخ، مکان و توضیحات دقیق در این آرشیو ثبت خواهد شد."
+          />
+        )
+      }
+      <Pagination page={page} baseHref="/activities" />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import JsonLd from './JsonLd.astro';
+import { withBase } from '../lib/urls';
+import { breadcrumbJsonld, type Crumb } from '../lib/seo';
+
+interface Props {
+  items: Crumb[];
+  dark?: boolean;
+}
+
+const { items, dark = false } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="مسیر صفحه">
+  <ol>
+    {
+      items.map((item, i) => (
+        <li>
+          {i < items.length - 1 && item.path ? (
+            <a href={withBase(item.path)}>{item.label}</a>
+          ) : (
+            <span aria-current={i === items.length - 1 ? 'page' : undefined}>{item.label}</span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+<JsonLd data={breadcrumbJsonld(items)} />
