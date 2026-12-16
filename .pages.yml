@@ -11,23 +11,24 @@ content:
         label: مقاله‌های حقوقی
         type: collection
         path: src/content/articles
-        filename: "{slug}.md"
+        filename: "{primary}.md"
         subfolders: false
         create:
           label: افزودن مقاله جدید
         view:
           fields: [title, category, pubDate, featured, draft]
-          primary: title
+          primary: slug
           sort: [pubDate, title]
+          search: [title, description, tags]
           default:
             sort: pubDate
             order: desc
         fields:
           - name: slug
-            label: نامک انگلیسی
+            label: نامک انگلیسی فایل
             type: string
             required: true
-            description: فقط حروف انگلیسی کوچک، عدد و خط تیره؛ نمونه: gharardad-ejare
+            description: فقط حروف انگلیسی کوچک و خط تیره؛ نمونه gharardad-ejare. این مقدار نام فایل مقاله می‌شود.
           - name: title
             label: عنوان مقاله
             type: string
@@ -36,7 +37,6 @@ content:
             label: خلاصه مقاله
             type: text
             required: true
-            description: خلاصه کوتاهی که در کارت مقاله و نتایج جست‌وجو نمایش داده می‌شود.
           - name: pubDate
             label: تاریخ انتشار
             type: date
@@ -59,13 +59,12 @@ content:
           - name: imageAlt
             label: توضیح تصویر
             type: string
-            description: توضیح کوتاه تصویر برای دسترس‌پذیری و سئو.
           - name: featured
-            label: نمایش در مقاله‌های برگزیده
+            label: مقاله برگزیده
             type: boolean
             default: false
           - name: draft
-            label: پیش‌نویس (تا خاموش نشود منتشر نمی‌شود)
+            label: پیش‌نویس
             type: boolean
             default: true
           - name: author
@@ -79,23 +78,24 @@ content:
         label: یادداشت‌ها و اصطلاحات حقوقی
         type: collection
         path: src/content/notes
-        filename: "{slug}.md"
+        filename: "{primary}.md"
         subfolders: false
         create:
           label: افزودن یادداشت جدید
         view:
-          fields: [title, category, pubDate, draft]
-          primary: title
+          fields: [title, term, category, pubDate, draft]
+          primary: slug
           sort: [pubDate, title]
+          search: [title, term, description, tags]
           default:
             sort: pubDate
             order: desc
         fields:
           - name: slug
-            label: نامک انگلیسی
+            label: نامک انگلیسی فایل
             type: string
             required: true
-            description: فقط حروف انگلیسی کوچک، عدد و خط تیره.
+            description: فقط حروف انگلیسی کوچک و خط تیره.
           - name: title
             label: عنوان یادداشت
             type: string
@@ -124,7 +124,7 @@ content:
             type: string
             list: true
           - name: draft
-            label: پیش‌نویس (تا خاموش نشود منتشر نمی‌شود)
+            label: پیش‌نویس
             type: boolean
             default: true
           - name: body
@@ -135,23 +135,24 @@ content:
         label: فعالیت‌ها و سوابق حرفه‌ای
         type: collection
         path: src/content/activities
-        filename: "{slug}.md"
+        filename: "{primary}.md"
         subfolders: false
         create:
           label: افزودن فعالیت جدید
         view:
           fields: [title, type, date, location, draft]
-          primary: title
+          primary: slug
           sort: [date, title]
+          search: [title, description, summary, location]
           default:
             sort: date
             order: desc
         fields:
           - name: slug
-            label: نامک انگلیسی
+            label: نامک انگلیسی فایل
             type: string
             required: true
-            description: فقط حروف انگلیسی کوچک، عدد و خط تیره.
+            description: فقط حروف انگلیسی کوچک و خط تیره.
           - name: title
             label: عنوان فعالیت
             type: string
@@ -202,7 +203,7 @@ content:
             type: text
             required: true
           - name: draft
-            label: پیش‌نویس (تا خاموش نشود منتشر نمی‌شود)
+            label: پیش‌نویس
             type: boolean
             default: true
 
@@ -210,20 +211,21 @@ content:
         label: دسته‌بندی‌های حقوقی
         type: collection
         path: src/content/categories
-        filename: "{slug}.md"
+        filename: "{primary}.md"
         subfolders: false
         create:
           label: افزودن دسته‌بندی
         view:
           fields: [title, order, icon]
-          primary: title
+          primary: slug
           sort: [order, title]
+          search: [title, description]
           default:
             sort: order
             order: asc
         fields:
           - name: slug
-            label: نامک انگلیسی
+            label: نامک انگلیسی فایل
             type: string
             required: true
           - name: title
@@ -233,7 +235,7 @@ content:
           - name: icon
             label: شناسه آیکون
             type: string
-            description: مقدار فنی آیکون را تغییر ندهید مگر با راهنمایی پشتیبان.
+            description: مقدار فنی آیکون را بدون راهنمایی تغییر ندهید.
           - name: order
             label: ترتیب نمایش
             type: number
@@ -249,7 +251,7 @@ content:
     type: group
     items:
       - name: profile
-        label: اطلاعات و معرفی محدثه
+        label: معرفی محدثه
         type: file
         path: src/data/profile.yml
         fields:
@@ -281,7 +283,7 @@ content:
             label: متن معرفی
             type: rich-text
           - name: focusAreas
-            label: حوزه‌های مورد مطالعه
+            label: حوزه‌های فعالیت و مطالعه
             type: string
             list: true
 
@@ -296,12 +298,12 @@ content:
           - name: basePath
             label: مسیر پایه سایت
             type: string
-            description: این مقدار فنی است؛ بدون هماهنگی تغییر ندهید.
+            description: مقدار فنی؛ بدون راهنمایی تغییر ندهید.
           - name: siteTitle
             label: عنوان سایت
             type: string
           - name: siteTitleLong
-            label: عنوان کامل سایت برای موتورهای جست‌وجو
+            label: عنوان کامل سایت برای گوگل
             type: string
           - name: siteDescription
             label: توضیحات سایت برای گوگل
@@ -350,7 +352,7 @@ content:
               - name: href
                 label: نشانی صفحه
                 type: string
-                description: فقط مسیر صفحات موجود سایت را وارد کنید؛ مانند /about/ یا /journal/.
+                description: مسیر صفحه موجود؛ مانند /about/ یا /journal/.
 
 actions:
   - name: redeploy
