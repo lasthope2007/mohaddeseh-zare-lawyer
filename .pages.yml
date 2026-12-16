@@ -1,101 +1,362 @@
+media:
+  input: public/images/uploads
+  output: /images/uploads
+
 content:
-  - name: activities
-    type: collection
-    path: src/content/activities
-    filename: "{slug}.md"
-    subfolders: false
-    fields:
-      - name: slug
-        type: string
-      - name: title
-        type: string
-      - name: description
-        type: text
-      - name: date
-        type: date
-      - name: type
-        type: string
-      - name: location
-        type: string
-      - name: organizer
-        type: string
-      - name: summary
-        type: text
-      - name: draft
-        type: boolean
-      - name: body
-        type: rich-text
-  - name: articles
-    type: collection
-    path: src/content/articles
-    filename: "{slug}.md"
-    subfolders: false
-    fields:
-      - name: slug
-        type: string
-      - name: title
-        type: string
-      - name: description
-        type: text
-      - name: pubDate
-        type: date
-      - name: category
-        type: reference
-        options:
-          collection: categories
-      - name: tags
-        type: string
-        list: true
-      - name: featured
-        type: boolean
-      - name: draft
-        type: boolean
-      - name: author
-        type: string
-      - name: body
-        type: rich-text
-  - name: categories
-    type: collection
-    path: src/content/categories
-    filename: "{slug}.md"
-    subfolders: false
-    fields:
-      - name: slug
-        type: string
-      - name: title
-        type: string
-      - name: icon
-        type: string
-      - name: order
-        type: number
-      - name: description
-        type: text
-      - name: body
-        type: rich-text
-  - name: notes
-    type: collection
-    path: src/content/notes
-    filename: "{slug}.md"
-    subfolders: false
-    fields:
-      - name: slug
-        type: string
-      - name: title
-        type: string
-      - name: term
-        type: string
-      - name: description
-        type: text
-      - name: pubDate
-        type: date
-      - name: category
-        type: reference
-        options:
-          collection: categories
-      - name: tags
-        type: string
-        list: true
-      - name: draft
-        type: boolean
-      - name: body
-        type: rich-text
+  - name: site_content
+    label: محتوای سایت
+    type: group
+    items:
+      - name: articles
+        label: مقاله‌های حقوقی
+        type: collection
+        path: src/content/articles
+        filename: "{slug}.md"
+        subfolders: false
+        create:
+          label: افزودن مقاله جدید
+        view:
+          fields: [title, category, pubDate, featured, draft]
+          primary: title
+          sort: [pubDate, title]
+          default:
+            sort: pubDate
+            order: desc
+        fields:
+          - name: slug
+            label: نامک انگلیسی
+            type: string
+            required: true
+            description: فقط حروف انگلیسی کوچک، عدد و خط تیره؛ نمونه: gharardad-ejare
+          - name: title
+            label: عنوان مقاله
+            type: string
+            required: true
+          - name: description
+            label: خلاصه مقاله
+            type: text
+            required: true
+            description: خلاصه کوتاهی که در کارت مقاله و نتایج جست‌وجو نمایش داده می‌شود.
+          - name: pubDate
+            label: تاریخ انتشار
+            type: date
+            required: true
+          - name: updatedDate
+            label: تاریخ آخرین ویرایش
+            type: date
+          - name: category
+            label: دسته‌بندی
+            type: reference
+            options:
+              collection: categories
+          - name: tags
+            label: برچسب‌ها
+            type: string
+            list: true
+          - name: image
+            label: تصویر شاخص
+            type: image
+          - name: imageAlt
+            label: توضیح تصویر
+            type: string
+            description: توضیح کوتاه تصویر برای دسترس‌پذیری و سئو.
+          - name: featured
+            label: نمایش در مقاله‌های برگزیده
+            type: boolean
+            default: false
+          - name: draft
+            label: پیش‌نویس (تا خاموش نشود منتشر نمی‌شود)
+            type: boolean
+            default: true
+          - name: author
+            label: نویسنده
+            type: string
+          - name: body
+            label: متن کامل مقاله
+            type: rich-text
+
+      - name: notes
+        label: یادداشت‌ها و اصطلاحات حقوقی
+        type: collection
+        path: src/content/notes
+        filename: "{slug}.md"
+        subfolders: false
+        create:
+          label: افزودن یادداشت جدید
+        view:
+          fields: [title, category, pubDate, draft]
+          primary: title
+          sort: [pubDate, title]
+          default:
+            sort: pubDate
+            order: desc
+        fields:
+          - name: slug
+            label: نامک انگلیسی
+            type: string
+            required: true
+            description: فقط حروف انگلیسی کوچک، عدد و خط تیره.
+          - name: title
+            label: عنوان یادداشت
+            type: string
+            required: true
+          - name: term
+            label: اصطلاح حقوقی
+            type: string
+          - name: description
+            label: توضیح کوتاه
+            type: text
+            required: true
+          - name: pubDate
+            label: تاریخ انتشار
+            type: date
+            required: true
+          - name: updatedDate
+            label: تاریخ آخرین ویرایش
+            type: date
+          - name: category
+            label: دسته‌بندی
+            type: reference
+            options:
+              collection: categories
+          - name: tags
+            label: برچسب‌ها
+            type: string
+            list: true
+          - name: draft
+            label: پیش‌نویس (تا خاموش نشود منتشر نمی‌شود)
+            type: boolean
+            default: true
+          - name: body
+            label: متن یادداشت
+            type: rich-text
+
+      - name: activities
+        label: فعالیت‌ها و سوابق حرفه‌ای
+        type: collection
+        path: src/content/activities
+        filename: "{slug}.md"
+        subfolders: false
+        create:
+          label: افزودن فعالیت جدید
+        view:
+          fields: [title, type, date, location, draft]
+          primary: title
+          sort: [date, title]
+          default:
+            sort: date
+            order: desc
+        fields:
+          - name: slug
+            label: نامک انگلیسی
+            type: string
+            required: true
+            description: فقط حروف انگلیسی کوچک، عدد و خط تیره.
+          - name: title
+            label: عنوان فعالیت
+            type: string
+            required: true
+          - name: description
+            label: توضیح کوتاه
+            type: text
+          - name: date
+            label: تاریخ فعالیت
+            type: date
+            required: true
+          - name: type
+            label: نوع فعالیت
+            type: select
+            options:
+              values:
+                - value: workshop
+                  label: کارگاه
+                - value: seminar
+                  label: سمینار
+                - value: conference
+                  label: همایش
+                - value: course
+                  label: دوره آموزشی
+                - value: research
+                  label: پژوهش
+                - value: achievement
+                  label: دستاورد
+                - value: other
+                  label: سایر
+          - name: location
+            label: محل برگزاری
+            type: string
+          - name: organizer
+            label: برگزارکننده
+            type: string
+          - name: link
+            label: پیوند مرتبط
+            type: string
+          - name: image
+            label: تصویر فعالیت
+            type: image
+          - name: imageAlt
+            label: توضیح تصویر
+            type: string
+          - name: summary
+            label: شرح فعالیت
+            type: text
+            required: true
+          - name: draft
+            label: پیش‌نویس (تا خاموش نشود منتشر نمی‌شود)
+            type: boolean
+            default: true
+
+      - name: categories
+        label: دسته‌بندی‌های حقوقی
+        type: collection
+        path: src/content/categories
+        filename: "{slug}.md"
+        subfolders: false
+        create:
+          label: افزودن دسته‌بندی
+        view:
+          fields: [title, order, icon]
+          primary: title
+          sort: [order, title]
+          default:
+            sort: order
+            order: asc
+        fields:
+          - name: slug
+            label: نامک انگلیسی
+            type: string
+            required: true
+          - name: title
+            label: نام دسته‌بندی
+            type: string
+            required: true
+          - name: icon
+            label: شناسه آیکون
+            type: string
+            description: مقدار فنی آیکون را تغییر ندهید مگر با راهنمایی پشتیبان.
+          - name: order
+            label: ترتیب نمایش
+            type: number
+          - name: description
+            label: توضیح دسته‌بندی
+            type: text
+          - name: body
+            label: توضیحات تکمیلی
+            type: rich-text
+
+  - name: site_information
+    label: اطلاعات و تنظیمات سایت
+    type: group
+    items:
+      - name: profile
+        label: اطلاعات و معرفی محدثه
+        type: file
+        path: src/data/profile.yml
+        fields:
+          - name: name
+            label: نام فارسی
+            type: string
+          - name: nameEn
+            label: نام انگلیسی
+            type: string
+          - name: title
+            label: عنوان حرفه‌ای
+            type: string
+          - name: tagline
+            label: شعار سایت
+            type: string
+          - name: education
+            label: تحصیلات
+            type: string
+          - name: location
+            label: شهر و محل فعالیت
+            type: string
+          - name: portrait
+            label: تصویر پرتره
+            type: image
+          - name: portraitAlt
+            label: توضیح تصویر پرتره
+            type: string
+          - name: bio
+            label: متن معرفی
+            type: rich-text
+          - name: focusAreas
+            label: حوزه‌های مورد مطالعه
+            type: string
+            list: true
+
+      - name: settings
+        label: اطلاعات تماس و تنظیمات عمومی
+        type: file
+        path: src/data/settings.json
+        fields:
+          - name: siteUrl
+            label: نشانی اصلی سایت
+            type: string
+          - name: basePath
+            label: مسیر پایه سایت
+            type: string
+            description: این مقدار فنی است؛ بدون هماهنگی تغییر ندهید.
+          - name: siteTitle
+            label: عنوان سایت
+            type: string
+          - name: siteTitleLong
+            label: عنوان کامل سایت برای موتورهای جست‌وجو
+            type: string
+          - name: siteDescription
+            label: توضیحات سایت برای گوگل
+            type: text
+          - name: phone
+            label: شماره تلفن
+            type: string
+          - name: phoneDisplay
+            label: شماره تلفن نمایشی
+            type: string
+          - name: phoneIntl
+            label: شماره تلفن بین‌المللی
+            type: string
+          - name: instagram
+            label: شناسه اینستاگرام
+            type: string
+          - name: instagramUrl
+            label: پیوند اینستاگرام
+            type: string
+          - name: location
+            label: موقعیت مکانی
+            type: string
+          - name: ogImage
+            label: تصویر اشتراک‌گذاری سایت
+            type: image
+          - name: copyright
+            label: متن حق نشر
+            type: string
+          - name: footerNote
+            label: توضیح پایین سایت
+            type: text
+
+      - name: navigation
+        label: منوی سایت
+        type: file
+        path: src/data/navigation.json
+        fields:
+          - name: items
+            label: گزینه‌های منو
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: عنوان نمایشی
+                type: string
+              - name: href
+                label: نشانی صفحه
+                type: string
+                description: فقط مسیر صفحات موجود سایت را وارد کنید؛ مانند /about/ یا /journal/.
+
+actions:
+  - name: redeploy
+    label: انتشار دوباره سایت
+    workflow: deploy.yml
+
+settings:
+  content:
+    merge: true
