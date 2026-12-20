@@ -352,7 +352,7 @@ content:
               - name: href
                 label: نشانی صفحه
                 type: string
-                description: مسیر صفحه موجود؛ مانند /about/ یا /journal/.
+                description: مسیر صفحه موجود؛ مانند /about/ یا /articles/ یا /expertise/.
 
 actions:
   - name: redeploy
