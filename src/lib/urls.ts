@@ -1,35 +1,29 @@
-import settings from '../data/settings.json';
-
-/** مسیر پایه (BASE) که Astro از astro.config.mjs می‌خواند */
-export const BASE = import.meta.env.BASE_URL;
-
-/** آیا در حال ساخت نسخه نهایی (production) هستیم؟ در حالت dev پیش‌نویس‌ها هم دیده می‌شوند */
-export const IS_PROD = import.meta.env.PROD;
+import settings from '@/data/settings.json';
 
 const SITE_URL = (settings.siteUrl || '').replace(/\/+$/, '');
 
+/** Base path without a trailing slash (empty string for a root domain). */
+export const BASE_PATH = (settings.basePath || '').replace(/\/+$/, '');
+
+const EXTERNAL = /^(?:https?:)?\/\//i;
+
 /**
- * افزودن مسیر پایه به نشانی‌های داخلی تا سایت هم در مخزن username.github.io
- * و هم در مخزن معمولی (مثل /repo-name) درست کار کند.
+ * Prefix a public asset or a raw link with the configured base path.
+ * Use it for <img src>, favicons, fetch() URLs and plain <a href>.
+ * next/link already adds the base path by itself.
  */
 export function withBase(path: string): string {
-  if (!path) return BASE || '/';
-  if (
-    /^https?:\/\//i.test(path) ||
-    path.startsWith('#') ||
-    path.startsWith('mailto:') ||
-    path.startsWith('tel:')
-  ) {
+  if (!path) return BASE_PATH || '/';
+  if (EXTERNAL.test(path) || path.startsWith('#') || path.startsWith('mailto:') || path.startsWith('tel:')) {
     return path;
   }
   const clean = path.startsWith('/') ? path : `/${path}`;
-  const base = (BASE || '/').replace(/\/+$/, ''); // '' یا '/repo'
-  return `${base}${clean}`;
+  return `${BASE_PATH}${clean}`;
 }
 
-/** تبدیل مسیر داخلی به URL مطلق (برای canonical، og:url و JSON-LD) */
+/** Absolute canonical URL for metadata, JSON-LD and sharing. */
 export function absoluteUrl(path = '/'): string {
   return `${SITE_URL}${withBase(path)}`;
 }
 
-export { settings };
+export { SITE_URL, settings };
