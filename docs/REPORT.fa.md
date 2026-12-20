@@ -97,12 +97,14 @@
 ۵. `feat: implement CMS and content workflow` — `.pages.yml`، مستندات CMS، منوی جدید
 ۶. `perf: optimize SEO and performance` — متادیتای هر صفحه، JSON-LD، sitemap/robots/manifest، فونت‌ها و تصاویر
 ۷. `fix: resolve final QA issues` — رفع خطاهای lint/type و بررسی خروجی
+۸. `fix: repair YAML syntax in deploy workflow` — اصلاح نام مرحله build (کاراکتر دونقطه در YAML) تا workflow معتبر شود و استقرار اجرا شود
 
 ## ۱۲) وضعیت استقرار
 
-- شاخه `main` مخزن `lasthope2007/mohaddeseh-zare-lawyer` به‌روزرسانی و push شد.
-- workflow `.github/workflows/deploy.yml` برای Next.js به‌روز شد (lint + typecheck + build + انتشار `out/`).
-- GitHub Pages باید با Source = GitHub Actions منتشر شود (همان تنظیم قبلی).
+- شاخه `main` مخزن `lasthope2007/mohaddeseh-zare-lawyer` به‌روزرسانی و push شد (بدون force).
+- workflow `.github/workflows/deploy.yml` برای Next.js به‌روز شد (lint + typecheck + build + انتشار `out/`) و روی GitHub Actions اجرا شد: هر دو job (build و deploy) موفق بودند.
+- نسخه زنده در `https://lasthope2007.github.io/mohaddeseh-zare-lawyer/` بررسی شد: صفحه اصلی، `/about/`، `/expertise/`، `/articles/`، `/notes/dadkhast-chist/`، `/search/` و `sitemap.xml` پاسخ ۲۰۰ دادند و مسیر یک مقاله پیش‌نویس ۴۰۴ برگرداند.
+- GitHub Pages با Source = GitHub Actions منتشر می‌شود (همان تنظیم قبلی).
 
 ## ۱۳) موارد باقی‌مانده
 
