@@ -1,11 +1,11 @@
 # وب‌سایت شخصی محدثه زارع
 
-وب‌سایت شخصی و حرفه‌ای «محدثه زارع» (کارآموز وکالت، شیراز) — یک پلتفرم آموزشی و سرمقاله‌ای حقوقی، ساخته‌شده با **Astro**، آماده انتشار روی **GitHub Pages** و مدیریت محتوا با **Pages CMS**.
+وب‌سایت شخصی و حرفه‌ای «محدثه زارع» (کارآموز وکالت، شیراز) — یک پلتفرم آموزشی و سرمقاله‌ای حقوقی، ساخته‌شده با **Next.js 16 (App Router) + TypeScript + Tailwind CSS 4**، با خروجی استاتیک کامل، آماده انتشار روی **GitHub Pages** و مدیریت محتوا با **Pages CMS**.
 
 - شعار سایت: «آگاهی حقوقی، گامی به سوی انتخاب آگاهانه»
-- معماری: سایت کاملاً استاتیک (بدون بک‌اند و دیتابیس)
+- معماری: سایت کاملاً استاتیک (`output: 'export'`) — بدون بک‌اند، دیتابیس یا سرویس پولی
 - مدیریت محتوا: Pages CMS از طریق فایل `.pages.yml` — انتشار مقاله بدون دست‌زدن به کد
-- استقرار: GitHub Actions با هر push به شاخه `main`
+- استقرار: GitHub Actions با هر push به شاخه `main` (خروجی در پوشه `out/`)
 
 ---
 
@@ -13,101 +13,133 @@
 
 | بخش | مسیر | توضیح |
 | --- | --- | --- |
-| صفحه اصلی | `/` | هیرو با تصویر واقعی، معرفی، مقالات برگزیده، دسته‌بندی‌ها، یادداشت‌ها و تماس |
+| صفحه اصلی | `/` | هیرو با تصویر واقعی، معرفی، موضوعات، مقالات برگزیده، یادداشت‌ها، فعالیت‌ها و تماس |
 | درباره من | `/about/` | معرفی، تحصیلات، وضعیت حرفه‌ای کنونی |
-| مجله حقوقی | `/journal/` | آرشیو مقالات آموزشی با صفحه‌بندی و سایدبار |
-| متن کامل مقاله | `/journal/{slug}/` | متادیتای Article، زمان مطالعه، برچسب‌ها، اشتراک‌گذاری، مقالات مرتبط |
-| موضوعات حقوقی | `/topics/` | پنج دسته: مدنی، خانواده، کیفری، قراردادها، اصطلاحات |
-| صفحه هر دسته | `/topics/{slug}/` | آرشیو موضوعی مقالات و یادداشت‌های همان دسته |
-| فعالیت‌های حرفه‌ای | `/activities/` | آرشیو کارگاه، سمینار، همایش، دوره، پژوهش |
+| موضوعات حقوقی | `/expertise/` | پنج دسته: مدنی، خانواده، کیفری، قراردادها، اصطلاحات |
+| صفحه هر موضوع | `/expertise/{slug}/` | مقالات و یادداشت‌های همان موضوع |
+| مجله حقوقی | `/articles/` | آرشیو همه مطالب منتشرشده (مقاله + یادداشت) با جست‌وجو و فیلتر موضوعی |
+| متن کامل مقاله | `/articles/{slug}/` | متادیتای Article، زمان مطالعه، نوار پیشرفت مطالعه، اشتراک‌گذاری، مطالب مرتبط |
 | یادداشت‌های حقوقی | `/notes/` | توضیح‌های کوتاه اصطلاحات و مفاهیم پایه |
-| جست‌وجو | `/search/` | جست‌وجوی سمت کاربر روی فهرست از پیش ساخته‌شده |
+| متن کامل یادداشت | `/notes/{slug}/` | همان تجربه خواندن مقاله (نوار پیشرفت، اشتراک‌گذاری، مطالب مرتبط) |
+| فعالیت‌های حرفه‌ای | `/activities/` | آرشیو کارگاه، سمینار، همایش، دوره، پژوهش |
+| صفحه هر فعالیت | `/activities/{slug}/` | جزئیات فعالیت |
+| جست‌وجو | `/search/` | جست‌وجوی سمت کاربر روی فهرست از پیش ساخته‌شده (`/search-index.json`) |
 | صفحه برچسب | `/tags/{tag}/` | آرشیو هر برچسب |
 | تماس | `/contact/` | تلفن و اینستاگرام (بدون دفتر و آدرس حضوری) |
 | حریم خصوصی | `/privacy/` | سیاست شفاف حریم خصوصی |
-| 404 | `404.html` | صفحه «پیدا نشد» اختصاصی و برند‌شده |
+| 404 | `404.html` | صفحه «پیدا نشد» اختصاصی و برندشده |
+
+### نشانی‌های قدیمی (تغییرمسیر خودکار)
+
+| نشانی قدیمی | مقصد جدید |
+| --- | --- |
+| `/journal/` | `/articles/` |
+| `/journal/{slug}/` | `/articles/{slug}/` |
+| `/topics/` | `/expertise/` |
+| `/topics/{slug}/` | `/expertise/{slug}/` |
+
+این صفحه‌ها با `noindex` و canonical به نشانی جدید، بازدیدکننده را به‌صورت خودکار منتقل می‌کنند.
 
 ## شروع سریع (روی سیستم خودتان)
 
 ```bash
 npm install
-npm run dev       # محیط توسعه روی http://localhost:4321
-npm run build     # ساخت نسخه نهایی در پوشه dist/
-npm run preview   # مشاهده نسخه نهایی به‌صورت محلی
+npm run dev        # محیط توسعه روی http://localhost:3000
+npm run build      # ساخت خروجی استاتیک در پوشه out/
+npm run preview    # پیش‌نمایش خروجی استاتیک روی http://127.0.0.1:4173/mohaddeseh-zare-lawyer/
+npm run lint       # بررسی ESLint
+npm run typecheck  # بررسی TypeScript
 ```
 
-پیش‌نیاز: Node.js نسخه ۱۸.۱۷ یا جدیدتر (توصیه: نسخه ۲۲).
+پیش‌نیاز: Node.js نسخه ۲۰.۱۹ یا جدیدتر (توصیه: نسخه ۲۲).
 
-## انتشار روی GitHub Pages — خلاصه
-
-۱. یک مخزن GitHub بسازید و این پروژه را push کنید (شاخه `main`).
-۲. در **Settings → Pages → Build and deployment** گزینه **Source** را روی **GitHub Actions** بگذارید.
-۳. در فایل `src/data/settings.json` مقدار `siteUrl` (و در صورت نیاز `basePath`) را با نشانی واقعی سایت جایگزین کنید.
-۴. هر push به `main` به‌طور خودکار سایت را build و منتشر می‌کند.
-
-راهنمای کامل و تصویری: [`docs/deployment-guide.fa.md`](docs/deployment-guide.fa.md)
-
-## انتشار روی دامنه اختصاصی
-
-در همان راهنمای استقرار، بخش «دامنه اختصاصی» مراحل DNS، فایل CNAME و تنظیمات GitHub را قدم‌به‌قدم توضیح می‌دهد. نکته مهم: با دامنه اختصاصی، `basePath` باید خالی (`""`) بماند.
-
-## مدیریت محتوا با Pages CMS (بدون کدنویسی)
-
-1. به [app.pagescms.org](https://app.pagescms.org) بروید و با حساب GitHub وارد شوید.
-2. مخزن سایت را انتخاب کنید؛ CMS فایل `.pages.yml` را می‌خواند و پنل فارسی زیر را نشان می‌دهد:
-   - **محتوای سایت**: مقالات مجله، یادداشت‌های حقوقی، فعالیت‌های حرفه‌ای، دسته‌بندی‌ها
-   - **پروفایل و تنظیمات**: پروفایل، تنظیمات سایت و تماس، منوی اصلی
-3. هر مطلب یک فیلد **«پیش‌نویس»** دارد: تا زمانی که روشن است، مطلب در سایتِ منتشرشده هیچ جا (صفحات، فهرست‌ها، نقشه سایت، جست‌وجو) ظاهر نمی‌شود. برای انتشار، فقط پیش‌نویس را خاموش کنید و ذخیره را بزنید.
-4. هر ذخیره در CMS یک commit روی مخزن است؛ GitHub Actions پس از آن خودکار سایت را بازسازی می‌کند (معمولاً زیر دو دقیقه).
-5. تصاویر از کتابخانه رسانه به `public/images/uploads` آپلود می‌شوند.
-
-راهنمای کامل استفاده: [`docs/cms-guide.fa.md`](docs/cms-guide.fa.md)
-
-## نوشتن محتوای حقوقی مسئولانه
-
-پیش از انتشار هر مقاله، راهنمای [`docs/content-guide.fa.md`](docs/content-guide.fa.md) را بخوانید. خلاصه: هیچ قانون، ماده، رأی یا آماری را بدون راستی‌آزمایی منتشر نکنید، از عبارت‌های قطعی درباره موضوعات فردی بپرهیزید و باکس سلب مسئولیت هر صفحه را حذف نکنید.
+> در حالت `npm run dev` پیش‌نویس‌ها هم با برچسب «پیش‌نویس» دیده می‌شوند تا قبل از انتشار بازبینی شوند. خروجی `npm run build` هرگز پیش‌نویس‌ها را نشان نمی‌دهد.
 
 ## ساختار پروژه
 
 ```
-├── .github/workflows/deploy.yml   ← استقرار خودکار روی GitHub Pages
-├── .pages.yml                     ← تنظیمات Pages CMS
-├── astro.config.mjs               ← تنظیمات Astro (site و base از settings.json خوانده می‌شود)
-├── src/
-│   ├── content.config.ts          ← اسکیمای محتوا (اعتبارسنجی خودکار هنگام build)
-│   ├── content/                   ← محتوای قابل ویرایش با CMS (Markdown)
-│   │   ├── articles/  notes/  activities/  categories/
-│   ├── data/                      ← پروفایل، تنظیمات، منو (قابل ویرایش با CMS)
-│   ├── layouts/ components/ lib/  ← اجزای طراحی و توابع کمکی
-│   ├── pages/                     ← صفحات سایت (خروجی استاتیک)
-│   └── styles/global.css          ← سیستم طراحی (سرمه‌ای/عاجی/طلایی)
+├── .github/workflows/deploy.yml      ← استقرار خودکار روی GitHub Pages
+├── .pages.yml                        ← تنظیمات Pages CMS (ریشه مخزن)
+├── next.config.mjs                   ← output: export، basePath از settings.json، Turbopack root
+├── cms/README.fa.md                  ← مدل محتوا و جریان کاری CMS
+├── docs/                             ← راهنماهای فارسی + گزارش + مانیفست مهاجرت
+├── tools/generate-og.mjs             ← ساخت تصویر اشتراک‌گذاری از دارایی‌های واقعی برند
+├── tools/serve-out.mjs               ← سرور استاتیک محلی برای npm run preview (با basePath)
+├── tools/verify-output.mjs           ← بررسی خروجی out/ (لینک‌ها، دارایی‌ها، نشت پیش‌نویس)
 ├── public/
-│   ├── favicon.ico  favicons/     ← همه نسخه‌های آیکون سایت
-│   ├── images/brand/ portrait/ og/ uploads/
-│   └── (robots.txt و manifest و search-index در زمان build ساخته می‌شوند)
-├── docs/                          ← راهنماهای فارسی
-└── brand-assets/original/         ← نسخه اصلی لوگو و تصویر (بدون تغییر)
+│   ├── images/                       ← پرتره (AVIF/WebP)، نشان برند، تصاویر OG
+│   ├── favicons/  favicon.ico
+│   └── .nojekyll
+└── src/
+    ├── app/                          ← مسیرها (App Router)
+    │   ├── layout.tsx  page.tsx  not-found.tsx
+    │   ├── about/  contact/  privacy/  search/
+    │   ├── expertise/page.tsx  expertise/[slug]/page.tsx
+    │   ├── articles/[[...slug]]/page.tsx      ← آرشیو + متن مقاله
+    │   ├── notes/[[...slug]]/page.tsx         ← آرشیو + متن یادداشت
+    │   ├── activities/[[...slug]]/page.tsx    ← آرشیو + متن فعالیت
+    │   ├── tags/[tag]/page.tsx
+    │   ├── journal/[[...slug]]/  topics/[[...slug]]/   ← تغییرمسیر نشانی‌های قدیمی
+    │   ├── sitemap.ts  robots.ts  manifest.ts
+    │   └── search-index.json/route.ts
+    ├── components/
+    │   ├── layout/ (Header، Footer، RevealObserver)
+    │   ├── sections/ (ExpertiseList، آرشیوها)
+    │   ├── cards/ (PostCard، ActivityCard)
+    │   ├── articles/ (PostArticle، ReadingProgress، ShareButtons)
+    │   ├── archive/  search/  activities/
+    │   ├── shared/ (PageHero، SectionHeading، Breadcrumbs، JsonLd، EmptyState، RedirectPage)
+    │   └── ui/ (CategoryIcon، InstagramIcon)
+    ├── content/
+    │   ├── articles/  notes/  activities/  categories/   ← محتوای Markdown (CMS)
+    ├── data/
+    │   ├── profile.yml  settings.json  navigation.json   ← تنظیمات (CMS)
+    ├── styles/globals.css            ← سیستم طراحی (توکن‌ها، تایپوگرافی، اجزای UI)
+    ├── fonts/                        ← Vazirmatn Variable + Amiri (خودمیزبان)
+    ├── lib/ (content، seo، format، settings، urls)
+    └── types/content.ts
 ```
 
-## سئو — چک‌لیست پیاده‌سازی‌شده
+### چرا مسیرهای `[[...slug]]`؟
 
-- عنوان و توضیح یکتای فارسی برای هر صفحه + URL کانونی یکتا
-- Open Graph و Twitter Card کامل (+ تصویر OG برند‌شده ۱۲۰۰×۶۳۰)
-- `sitemap-index.xml` خودکار پس از هر build + `robots.txt` داینامیک
-- HTML معنایی، سلسله‌مراتب درست تیترها، breadcrumb بصری و JSON-LD
-- JSON-LD: `Person`، `ProfilePage`، `WebSite` (+SearchAction)، `WebPage`، `Article`، `BreadcrumbList`
-- تصاویر: نام توصیفی، alt فارسی، ابعاد مشخص، نسخه WebP/AVIF واکنش‌گرا؛ تصویر هیرو بدون lazy-load و با `fetchpriority=high`
-- فونت‌های Vazirmatn و Amiri به‌صورت خودمیزبان (بدون درخواست بیرونی)
-- ساختار داده صرفاً بر پایه اطلاعات واقعی است؛ هیچ داده ساختاری گمراه‌کننده‌ای مثل Attorney یا LegalService استفاده نشده و هیچ وعده رتبه یا ایندکس تضمینی وجود ندارد
+در خروجی استاتیک Next.js هر مسیر پویا باید حداقل یک صفحه تولید کند. چون فعلاً همه مقالات و فعالیت‌ها پیش‌نویس‌اند (صفر مورد منتشرشده)، آرشیو و متن مطلب در یک مسیر اختیاری ادغام شده‌اند: `/articles/` همیشه وجود دارد و به‌محض انتشار اولین مقاله، `/articles/{slug}/` هم به‌طور خودکار ساخته می‌شود. این کار رفتار «هیچ پیش‌نویسی در خروجی نیست» را حفظ می‌کند.
 
-راهنمای Google Search Console: [`docs/search-console-guide.fa.md`](docs/search-console-guide.fa.md)
+## مدیریت محتوا با Pages CMS
 
-## یادداشت‌های حرفه‌ای مهم
+1. به [app.pagescms.org](https://app.pagescms.org) بروید و با حساب GitHub وارد شوید.
+2. مخزن سایت را انتخاب کنید؛ CMS فایل `.pages.yml` را می‌خواند و پنل فارسی را نشان می‌دهد:
+   - **محتوای سایت**: مقالات، یادداشت‌ها، فعالیت‌ها، دسته‌بندی‌ها
+   - **اطلاعات و تنظیمات سایت**: پروفایل، تنظیمات و تماس، منوی اصلی
+3. فیلد **«پیش‌نویس»** را تا پایان بازبینی روشن بگذارید. برای انتشار، آن را خاموش کنید و Save بزنید.
+4. هر Save یک commit روی `main` است؛ GitHub Actions سایت را بازسازی می‌کند (معمولاً زیر سه دقیقه).
+5. تصاویر از کتابخانه رسانه به `public/images/uploads` آپلود می‌شوند.
 
-- **مطالب نمونه پیش‌نویس‌اند**: پنج مقاله و سه فعالیت نمونه در پوشه محتوا با `draft: true` ذخیره شده‌اند و در سایت منتشرشده هیچ جا ظاهر نمی‌شوند. پیش از انتشار واقعی، آن‌ها را بازبینی یا حذف/جایگزین کنید.
-- **فقط اطلاعات تأییدشده**: نام، عنوان «کارآموز وکالت»، شیراز، تلفن، اینستاگرام و وضعیت تحصیلی. هیچ ادعای مجوز، تخصص رسمی، سابقه پرونده یا دفتر در هیچ‌جای سایت وجود ندارد.
-- **سلب مسئولیت**: محتوای سایت آموزشی است و جایگزین مشاوره حقوقی فردی نیست؛ این نکته در فوتر و پایین همه مطالب آمده است.
+راهنمای کامل: [`docs/cms-guide.fa.md`](docs/cms-guide.fa.md) · مدل محتوا: [`cms/README.fa.md`](cms/README.fa.md)
 
-## گزارش تست‌ها
+## انتشار روی GitHub Pages
 
-نتایج تست‌های اجراشده پیش از تحویل (build نهایی، لینک‌ها، سئو، فیلتر پیش‌نویس، RTL، موبایل، جست‌وجو و 404) در [`docs/REPORT.fa.md`](docs/REPORT.fa.md) آمده است.
+۱. مخزن فعلی از قبل برای Pages آماده است (Settings → Pages → Source = **GitHub Actions**).
+۲. `src/data/settings.json` نشانی واقعی سایت را نگه می‌دارد: `siteUrl` و `basePath` (`/mohaddeseh-zare-lawyer`).
+۳. هر push به `main` (از جمله ذخیره در CMS) این مراحل را اجرا می‌کند: نصب وابستگی‌ها → ESLint → TypeScript → `next build` → انتشار `out/` روی GitHub Pages.
+۴. برای دامنه اختصاصی: `basePath` را خالی کنید، فایل `CNAME` بسازید و DNS را تنظیم کنید.
+
+راهنمای کامل: [`docs/deployment-guide.fa.md`](docs/deployment-guide.fa.md)
+
+## کیفیت، سئو و دسترس‌پذیری
+
+- زبان `fa` و جهت `rtl` در سطح `<html>`؛ فونت‌های Vazirmatn (متن) و Amiri (نقل‌قول) خودمیزبان با `unicode-range`
+- متادیتای یکتا (عنوان، توضیح، canonical، Open Graph، Twitter) برای هر صفحه
+- داده‌های ساختاریافته: `Person`، `ProfilePage`، `WebSite`، `Article`، `WebPage`، `BreadcrumbList`
+- `sitemap.xml`، `robots.txt`، `manifest.webmanifest` و `search-index.json` استاتیک
+- تصاویر AVIF/WebP با `width`/`height`، `alt` معنادار، `fetchpriority` برای تصویر هیرو
+- منوی موبایل دسترس‌پذیر (Escape، `aria-expanded`، قفل اسکرول)، لینک پرش به محتوا، فوکوس نمایان
+- احترام به `prefers-reduced-motion` در همه انیمیشن‌ها (ظاهر شدن با اسکرول، نوار پیشرفت، هاورها)
+
+## گزارش‌ها و راهنماها
+
+- [`docs/REPORT.fa.md`](docs/REPORT.fa.md) — گزارش نهایی بازطراحی
+- [`docs/migration-manifest.fa.md`](docs/migration-manifest.fa.md) — مانیفست مهاجرت محتوا و دارایی‌ها (قدیم → جدید)
+- [`docs/content-guide.fa.md`](docs/content-guide.fa.md) — راهنمای نگارش محتوای حقوقی مسئولانه
+- [`docs/cms-guide.fa.md`](docs/cms-guide.fa.md) — راهنمای Pages CMS
+- [`docs/deployment-guide.fa.md`](docs/deployment-guide.fa.md) — راهنمای استقرار و دامنه اختصاصی
+- [`docs/search-console-guide.fa.md`](docs/search-console-guide.fa.md) — ثبت در Google Search Console
