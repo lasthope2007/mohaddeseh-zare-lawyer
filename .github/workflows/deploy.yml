@@ -39,7 +39,7 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
-      - name: Build static site (Next.js output: export)
+      - name: Build static site (Next.js output export)
         run: npm run build
 
       - name: Upload Pages artifact
